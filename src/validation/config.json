@@ -1,0 +1,68 @@
+{
+  "project": {
+    "name": "Product Hierarchy Validation",
+    "version": "1.0.0",
+    "description": "Validates coproduct lines, SKU hierarchy, and prioritization rules"
+  },
+  "validation": {
+    "step1": {
+      "name": "Coproduct Lines Check",
+      "enabled": true,
+      "file": "Line_validation_SCRUBBED.xlsx",
+      "sheet": 1,
+      "headerRow": 3,
+      "column": "Coproduct",
+      "expectedValue": "Y"
+    },
+    "step2": {
+      "name": "Mother-Child SKU Verification",
+      "enabled": true,
+      "file": "List of products_Plant_Location_Rates - line 2.xlsx",
+      "sheet": 1,
+      "skuColumn": 4,
+      "descriptionColumn": 5,
+      "typeColumn": 6,
+      "motherValue": "Mother",
+      "childValue": "Child"
+    },
+    "step3": {
+      "name": "Priority Validation",
+      "enabled": true,
+      "file": "Fact.ItemPrioritization SCRUBBED.csv",
+      "itemColumn": "Item.[Item]",
+      "priorityColumn": "MDLZ_Mother Child Item Priority",
+      "rules": [
+        {
+          "id": "rule1",
+          "name": "All items must have priority",
+          "severity": "ERROR"
+        },
+        {
+          "id": "rule2",
+          "name": "Child priority must be higher than mother",
+          "severity": "ERROR",
+          "note": "Lower number = higher priority"
+        }
+      ]
+    }
+  },
+  "files": {
+    "input": {
+      "lineValidation": "../data/Line_validation_SCRUBBED.xlsx",
+      "productList": "../data/List of products_Plant_Location_Rates - line 2.xlsx",
+      "itemPrioritization": "../data/Fact.ItemPrioritization SCRUBBED.csv"
+    },
+    "output": {
+      "report": "../reports/validation_report.txt",
+      "htmlReport": "../reports/validation_report.html",
+      "jsonReport": "../reports/validation_report.json"
+    }
+  },
+  "execution": {
+    "timeout": 300,
+    "logLevel": "INFO",
+    "generateHtmlReport": false,
+    "generateJsonReport": false,
+    "openReportOnCompletion": true
+  }
+}

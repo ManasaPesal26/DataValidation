@@ -1,0 +1,22 @@
+# IDE files
+*.iml
+*.iws
+*.ipr
+.idea/
+out/
+*.class
+
+# Build files
+*.o
+*.exe
+*.dll
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Reports
+reports/*.txt
+reports/*.html
+*.csv

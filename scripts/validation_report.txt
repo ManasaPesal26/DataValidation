@@ -1,0 +1,65 @@
+﻿================================================================================
+PRODUCT HIERARCHY AND PRIORITIZATION VALIDATION REPORT
+Timestamp: 2026-06-15 23:46:05
+================================================================================
+
+STEP 1: Checking Line_validation_SCRUBBED for lines with Coproduct = 'Y'
+--------------------------------------------------------------------------------
+Found columns: Coproduct, Manual Campaign, BU, Max Vol, MOQ, Complexity, Plant, Line description, Location, Multistrategy, Labor
+
+[PASS] Found 17 lines with Coproduct = 'Y'
+
+  Row 4: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_A
+  Row 5: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_A
+  Row 6: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_A
+  Row 7: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_A
+  Row 8: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_B
+  Row 9: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_B
+  Row 10: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_B
+  Row 11: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_C
+  Row 12: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_C
+  Row 13: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_C
+  Row 14: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_C
+  Row 15: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_D
+  Row 16: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_D
+  Row 17: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_D
+  Row 18: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_E
+  Row 19: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_E
+  Row 20: BU=WC | Loc=LOC001 | Plant=PLANT_01 | Line=LINE_E
+
+STEP 2: Checking List of products_Plant_Location_Rates for Mother-Child SKUs
+--------------------------------------------------------------------------------
+SKU Analysis:
+  Mother items found: 5
+  Child items found: 2
+  Total unique SKUs: 7
+
+[PASS] Mother-Child SKU structure exists
+
+Mother SKUs (first 10):
+  SKU_00323 - DESC_SKU_00323
+  SKU_00320 - CHIPS AHOY REG COUNTRY_01 24X6X37G
+  SKU_00321 - DESC_SKU_00321
+  SKU_00322 - DESC_SKU_00322
+  SKU_00473 - DESC_SKU_00473
+
+Child SKUs (first 10):
+  SKU_00324 - DESC_SKU_00324
+  SKU_00472 - DESC_SKU_00472
+
+STEP 3: Validating Fact.ItemPrioritization SCRUBBED.csv
+--------------------------------------------------------------------------------
+Processing 545 records from priority CSV...
+
+RULE 1: Every Mother-Child Item should have Priority measure populated
+[PASS] RULE 1: All 545 items have Priority measures populated
+
+RULE 2: Every Child should have higher priority than Mother Item
+[PASS] RULE 2: All Children have higher priority than their Mother Items
+
+[INFO] Note: 1 children have no priority assigned:
+  Items: SKU_00472
+
+================================================================================
+VALIDATION COMPLETE
+================================================================================

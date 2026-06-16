@@ -1,0 +1,58 @@
+﻿================================================================================
+PRODUCT HIERARCHY AND PRIORITIZATION VALIDATION REPORT
+Timestamp: 2026-06-16 00:30:49
+================================================================================
+
+STEP 1: Checking Line_validation_SCRUBBED for lines with Coproduct = 'Y'
+--------------------------------------------------------------------------------
+[PASS] Found 17 lines with Coproduct = 'Y'
+
+STEP 2: Checking List of products_Plant_Location_Rates for Mother-Child SKUs
+--------------------------------------------------------------------------------
+[PASS] Mother-Child SKU structure exists
+  Mother items found: 5
+  Child items found: 2
+
+STEP 3: Validating Fact.ItemPrioritization SCRUBBED.csv
+--------------------------------------------------------------------------------
+[PASS] RULE 1: All items have Priority measures populated
+[PASS] RULE 2: All Children have higher priority than Mother Items
+
+STEP 4: Validating BOM Activity1 Assignments
+--------------------------------------------------------------------------------
+Processing 341 BOM records...
+
+[PASS] RULE 3.1: All Mother SKUs have BOM Activity1 entries
+  Mother SKUs with BOM: 5
+
+[PASS] RULE 3.2: All BOM entries have valid virtual indicators
+  Valid indicators: 5
+
+[PASS] RULE 3.3: Virtual indicator to child assignment mapping validated
+
+
+================================================================================
+QUICK SUMMARY - ALL VALIDATION RESULTS
+================================================================================
+
+STEP 1: Coproduct Lines
+  Status: [PASS]
+  Lines Found: 17
+
+STEP 2: Mother-Child SKU Structure
+  Status: [PASS]
+  Mother SKUs: 5
+  Child SKUs: 2
+
+STEP 3: Priority Validation
+  Status: [PASS]
+  Items Without Priority: 0
+
+STEP 4: BOM Activity1 Validation
+  Status: [PASS]
+  BOM Records: 341
+  Mothers with BOM: 5
+
+================================================================================
+VALIDATION COMPLETE
+================================================================================
